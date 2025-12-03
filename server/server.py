@@ -17,7 +17,6 @@ PORT = int(os.getenv("PORT", "50051"))
 
 class PredictionServiceServicer(model_pb2_grpc.PredictionServiceServicer):
     def __init__(self):
-        # грузим модель при старте сервера
         self.model = joblib.load(MODEL_PATH)
 
     def Health(self, request, context):

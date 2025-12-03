@@ -11,7 +11,7 @@ def run():
         health_resp = stub.Health(model_pb2.HealthRequest(), timeout=5)
         print("Health:", health_resp)
 
-        # 4 признака для iris
+        # features for prediction
         predict_resp = stub.Predict(
             model_pb2.PredictRequest(features=[5.1, 3.5, 1.4, 0.2]),
             timeout=5,
